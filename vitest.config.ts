@@ -1,0 +1,21 @@
+import { defineConfig } from 'vitest/config';
+
+// Local vitest config for @rightless/icons.
+// Matches the template from packages/presource/core/vitest.config.ts with two
+// adjustments: coverage includes .tsx component files, and coverage excludes
+// the barrel files (index.ts) the same way core excludes its root index.
+export default defineConfig({
+    test: {
+        environment: 'jsdom',
+        globals: true,
+        include: ['**/*.{test,spec}.{ts,tsx,js,jsx}'],
+        passWithNoTests: true,
+        coverage: {
+            provider: 'v8',
+            reporter: ['text', 'json', 'html'],
+            include: ['src/**/*.{ts,tsx}'],
+            exclude: ['src/**/*.test.{ts,tsx}', 'src/**/index.ts'],
+            reportsDirectory: 'coverage'
+        }
+    }
+});

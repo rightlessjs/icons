@@ -1,0 +1,32 @@
+{
+    "name": "@rightless/icons",
+    "version": "1.1.1",
+    "description": "immediately usable icons for any projects",
+    "type": "module",
+    "main": "src/index.ts",
+    "types": "src/index.ts",
+    "files": [
+        "src"
+    ],
+    "sideEffects": false,
+    "scripts": {
+        "test": "vitest run --coverage",
+        "lint": "eslint src/",
+        "typecheck": "tsc --noEmit",
+        "release": "vite-node ../../../scripts/publish-safe.ts"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org"
+    },
+    "author": "NQQT",
+    "license": "ISC",
+    "dependencies": {
+        "@presource/core": "^1.0.0",
+        "react": "^18.2.0"
+    },
+    "devDependencies": {
+        "@types/react": "^18.2.0",
+        "@vitest/coverage-v8": "^4.1.9"
+    }
+}
