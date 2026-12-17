@@ -27,6 +27,7 @@
     },
     "devDependencies": {
         "@types/react": "^18.2.0",
-        "@vitest/coverage-v8": "^4.1.9"
+        "@vitest/coverage-v8": "^4.1.9",
+        "happy-dom": "^21.0.4"
     }
 }
