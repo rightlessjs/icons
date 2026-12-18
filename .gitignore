@@ -32,6 +32,9 @@ yarn-error.log*
 npm-debug.log*
 pnpm-debug.log*
 
+# Local scratch — Temp/ at any depth
+Temp/
+
 # Local env / secrets
 .env
 .env.*

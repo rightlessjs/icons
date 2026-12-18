@@ -7,7 +7,10 @@ import { fileURLToPath } from 'node:url';
 // the barrel files (index.ts) the same way core excludes its root index.
 export default defineConfig({
     test: {
-        setupFiles: [fileURLToPath(new URL('../../../vitest.setup.ts', import.meta.url))],
+        // Depth-independent: the setup file sits beside this config, so the
+        // same path works in the monorepo and when this package is the
+        // standalone rightlessjs/icons repo root (../../../ would overshoot).
+        setupFiles: [fileURLToPath(new URL('./vitest.setup.ts', import.meta.url))],
         environment: 'happy-dom',
         globals: true,
         include: ['**/*.{test,spec}.{ts,tsx,js,jsx}'],

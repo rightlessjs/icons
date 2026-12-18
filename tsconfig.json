@@ -1,4 +1,11 @@
 {
     "extends": "../../../tsconfig.json",
+    "compilerOptions": {
+        // The workspace root does not enable this check, but TypeScript 6
+        // reports unused transitive types in @presource/core source when that
+        // package is pulled into this program through the barrel import.
+        // Keep the package program aligned with the root's intent.
+        "noUnusedLocals": false
+    },
     "include": ["src/**/*"]
 }

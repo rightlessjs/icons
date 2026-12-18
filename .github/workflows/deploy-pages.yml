@@ -1,0 +1,102 @@
+# Verifies the package, gates the source-only publish shape with its typecheck,
+# builds the example gallery, then publishes it to GitHub Pages.
+#
+# This package is a STANDALONE repo (git@github.com:rightlessjs/icons), so the
+# workflow installs from the public registry with Yarn 1 classic. npm 11.5.1's
+# arborist crashes while resolving the vitest-4 + testing-library peer graph;
+# the pinned Yarn 1 install is the documented workaround from
+# packages/rightless/dashboards/.github/workflows/deploy-pages.yml.
+#
+# The example imports '@rightless/icons' from library SOURCE through the alias
+# in example/vite-shared.ts, so Pages always demos the committed source with no
+# publish-and-bump dance. Pages serves the repo under /<repo-name>/, hence the
+# repository-derived --base flag below.
+#
+# One-time repo setting (required once, not per deploy):
+#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+
+name: Deploy example to GitHub Pages
+
+on:
+    push:
+        branches: [main]
+    # Pull requests get the same checks but never publish (see the `if` guards).
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+# One deploy at a time. cancel-in-progress is FALSE on purpose: cancelling a
+# queued run mid-deploy can abort the in-flight deploy-pages job and leave the
+# GitHub Pages environment half-published. PR runs get their own group (per
+# ref) so a PR check never cancels a main deploy.
+concurrency:
+    group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.ref) || 'pages' }}
+    cancel-in-progress: false
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v5
+
+            - name: Setup Node
+              uses: actions/setup-node@v5
+              with:
+                  node-version: 24
+                  # No `cache:` here on purpose: setup-node's cache hashes a
+                  # lockfile, and none is committed.
+
+            - name: Setup Yarn 1 (pinned)
+              run: npm install --global yarn@1.22.22
+
+            # No lockfile is committed, so this resolves fresh on every run.
+            - name: Install dependencies
+              run: yarn install --non-interactive
+
+            # npm is only the script runner here; yarn created node_modules/.bin.
+            - name: Typecheck
+              run: npm run typecheck
+
+            - name: Test library
+              run: npm test
+
+            - name: Test example
+              run: npm run test:example
+
+            # Source-only package: "build" is the typecheck of the published
+            # tree, kept as its own step so publish-path breaks stay attributed.
+            - name: Build library
+              run: npm run build
+
+            # Pages serves this repo under /<repo-name>/ (currently /icons/),
+            # so asset URLs must be base-prefixed.
+            - name: Build example
+              run: npm run example:build -- --base=/${{ github.event.repository.name }}/
+
+            - name: Configure Pages
+              if: github.event_name != 'pull_request'
+              uses: actions/configure-pages@v5
+
+            - name: Upload Pages artifact
+              if: github.event_name != 'pull_request'
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: example/dist
+
+    deploy:
+        # PRs only verify; pushes to main (and manual runs) publish.
+        if: github.event_name != 'pull_request'
+        runs-on: ubuntu-latest
+        needs: build
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4

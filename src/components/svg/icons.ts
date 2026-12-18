@@ -79,6 +79,25 @@ import {
     ICON_CHAT,
     ICON_BELL,
     ICON_COMMIT,
+    ICON_PAUSE,
+    ICON_HEART,
+    ICON_STAR,
+    ICON_BOOKMARK,
+    ICON_HOME,
+    ICON_PIN,
+    ICON_IMAGE,
+    ICON_WORKFLOWS,
+    ICON_PASTE,
+    ICON_WAND,
+    ICON_CIRCLE,
+    ICON_RECTANGLE,
+    ICON_LINE,
+    ICON_LOCK,
+    ICON_HOURGLASS,
+    ICON_EYE,
+    ICON_BOLT,
+    ICON_HAMMER,
+    ICON_BRACES,
 } from './definitions';
 
 // ── per-icon factories (the tree-shakable surface) ──────────────────────────
@@ -138,6 +157,26 @@ export const svgNetwork = /*#__PURE__*/ createSvg('network', ICON_NETWORK);
 export const svgChat = /*#__PURE__*/ createSvg('chat', ICON_CHAT);
 export const svgBell = /*#__PURE__*/ createSvg('bell', ICON_BELL);
 export const svgCommit = /*#__PURE__*/ createSvg('commit', ICON_COMMIT);
+// Expansion batch — appended last to keep pre-existing registry order stable
+export const svgPause = /*#__PURE__*/ createSvg('pause', ICON_PAUSE);
+export const svgHeart = /*#__PURE__*/ createSvg('heart', ICON_HEART);
+export const svgStar = /*#__PURE__*/ createSvg('star', ICON_STAR);
+export const svgBookmark = /*#__PURE__*/ createSvg('bookmark', ICON_BOOKMARK);
+export const svgHome = /*#__PURE__*/ createSvg('home', ICON_HOME);
+export const svgPin = /*#__PURE__*/ createSvg('pin', ICON_PIN);
+export const svgImage = /*#__PURE__*/ createSvg('image', ICON_IMAGE);
+export const svgWorkflows = /*#__PURE__*/ createSvg('workflows', ICON_WORKFLOWS);
+export const svgPaste = /*#__PURE__*/ createSvg('paste', ICON_PASTE);
+export const svgWand = /*#__PURE__*/ createSvg('wand', ICON_WAND);
+export const svgCircle = /*#__PURE__*/ createSvg('circle', ICON_CIRCLE);
+export const svgRectangle = /*#__PURE__*/ createSvg('rectangle', ICON_RECTANGLE);
+export const svgLine = /*#__PURE__*/ createSvg('line', ICON_LINE);
+export const svgLock = /*#__PURE__*/ createSvg('lock', ICON_LOCK);
+export const svgHourglass = /*#__PURE__*/ createSvg('hourglass', ICON_HOURGLASS);
+export const svgEye = /*#__PURE__*/ createSvg('eye', ICON_EYE);
+export const svgBolt = /*#__PURE__*/ createSvg('bolt', ICON_BOLT);
+export const svgHammer = /*#__PURE__*/ createSvg('hammer', ICON_HAMMER);
+export const svgBraces = /*#__PURE__*/ createSvg('braces', ICON_BRACES);
 
 // ── bulk map (opt-in whole-set access + registration guarantee) ─────────────
 
@@ -203,4 +242,26 @@ export const svgIcons: { [name: string]: SvgFactory } = {
     chat: svgChat,
     bell: svgBell,
     commit: svgCommit,
+    // Expansion batch — appended last to keep pre-existing key order stable
+    pause: svgPause,
+    heart: svgHeart,
+    star: svgStar,
+    bookmark: svgBookmark,
+    home: svgHome,
+    pin: svgPin,
+    image: svgImage,
+    workflows: svgWorkflows,
+    paste: svgPaste,
+    wand: svgWand,
+    circle: svgCircle,
+    rectangle: svgRectangle,
+    line: svgLine,
+    lock: svgLock,
+    hourglass: svgHourglass,
+    eye: svgEye,
+    bolt: svgBolt,
+    // T5e batch — the tools-catalogue hammer and the code-block braces (appended last,
+    // same rule as the expansion batch above: key order stays stable for the pins)
+    hammer: svgHammer,
+    braces: svgBraces,
 };

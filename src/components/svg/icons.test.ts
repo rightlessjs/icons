@@ -80,7 +80,27 @@ const family: ReadonlyArray<readonly [string, string]> = [
     ['network', `<rect x="16" y="16" width="6" height="6" rx="1" ${S}/><rect x="2" y="16" width="6" height="6" rx="1" ${S}/><rect x="9" y="2" width="6" height="6" rx="1" ${S}/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" ${S}/><path d="M12 12V8" ${S}/>`],
     ['chat', `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" ${S}/>`],
     ['bell', `<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" ${S}/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" ${S}/>`],
-    ['commit', `<circle cx="12" cy="12" r="3" ${S}/><path d="M3 12h6" ${S}/><path d="M15 12h6" ${S}/>`]
+    ['commit', `<circle cx="12" cy="12" r="3" ${S}/><path d="M3 12h6" ${S}/><path d="M15 12h6" ${S}/>`],
+    // Expansion batch — appended last (table order mirrors registry key order)
+    ['pause', `<rect x="6" y="4" width="4" height="16" rx="1" ${S}/><rect x="14" y="4" width="4" height="16" rx="1" ${S}/>`],
+    ['heart', `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.51 4.04 3 5.5l7 7Z" ${S}/>`],
+    ['star', `<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" ${S}/>`],
+    ['bookmark', `<path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z" ${S}/>`],
+    ['home', `<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" ${S}/><path d="M9 22V12h6v10" ${S}/>`],
+    ['pin', `<path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z" ${S}/><circle cx="12" cy="9" r="2.5" ${S}/>`],
+    ['image', `<rect x="3" y="3" width="18" height="18" rx="2" ${S}/><circle cx="8.5" cy="8.5" r="1.5" ${S}/><path d="m21 15-5-5L5 21" ${S}/>`],
+    ['workflows', `<rect x="3" y="4" width="18" height="4" rx="1" ${S}/><rect x="3" y="10" width="18" height="4" rx="1" ${S}/><rect x="3" y="16" width="18" height="4" rx="1" ${S}/>`],
+    ['paste', `<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" ${S}/><rect x="8" y="2" width="8" height="4" rx="1" ${S}/>`],
+    ['wand', `<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z" ${S}/><path d="m14 7 3 3M5 6v4M7 8H3M19 14v4M21 16h-4M10 2v2M11 3H9" ${S}/>`],
+    ['circle', `<circle cx="12" cy="12" r="9" ${S}/>`],
+    ['rectangle', `<rect x="4" y="5" width="16" height="14" rx="0" ${S}/>`],
+    ['line', `<path d="M4 20L20 4" ${S}/>`],
+    ['lock', `<rect x="3" y="11" width="18" height="11" rx="2" ${S}/><path d="M7 11V7a5 5 0 0 1 10 0v4" ${S}/>`],
+    ['hourglass', `<path d="M5 22h14" ${S}/><path d="M5 2h14" ${S}/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" ${S}/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" ${S}/>`],
+    ['eye', `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" ${S}/><circle cx="12" cy="12" r="3" ${S}/>`],
+    ['bolt', `<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" ${S}/>`],
+    ['hammer', `<rect x="4" y="4" width="16" height="6" rx="2" ${S}/><path d="M12 10v10" ${S}/>`],
+    ['braces', `<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" ${S}/><path d="M16 3h1a2 2 0 0 1 2 2v5c0 1.1.9 2 2 2a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" ${S}/>`]
 ];
 
 describe('Testing Built-in Icons', () => {

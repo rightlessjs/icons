@@ -312,3 +312,86 @@ export const ICON_COMMIT =
     `${strokeCircle(12, 12, 3)}` +
     `${strokePath('M3 12h6')}` +
     `${strokePath('M15 12h6')}`;
+
+// ── expansion batch (repo icon-consolidation sweep) ─────────────────────────
+// Appended LAST so the pre-existing registry key order stays stable (the
+// family table in icons.test.ts pins Object.keys(svgIcons) order exactly).
+
+// ❚❚ pause — two bars (visual package's solid pause restyled to the stroke
+// family; Lucide "pause" bar geometry)
+export const ICON_PAUSE = `${strokeRect(6, 4, 4, 16, 1)}` + `${strokeRect(14, 4, 4, 16, 1)}`;
+// ♥ heart — classic heart outline (Material favorite geometry from the visual
+// package restyled to stroke; Lucide "heart")
+export const ICON_HEART = strokePath(
+    'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.51 4.04 3 5.5l7 7Z'
+);
+// ★ star — five-point star outline (Material star from the visual package
+// restyled to stroke; Lucide "star")
+export const ICON_STAR = strokePath(
+    'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'
+);
+// 🔖 bookmark — notched ribbon (Material bookmark from the visual package,
+// stroked)
+export const ICON_BOOKMARK = strokePath('M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z');
+// ⌂ home — roof/wall shell + door notch (visual package's solid house restyled
+// to stroke; Lucide "home")
+export const ICON_HOME =
+    `${strokePath('M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z')}` +
+    `${strokePath('M9 22V12h6v10')}`;
+// 📍 pin — teardrop boundary + center dot (visual package's solid pin restyled
+// to stroke; hole center (12,9) carried over from the source geometry)
+export const ICON_PIN =
+    `${strokePath('M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z')}` +
+    `${strokeCircle(12, 9, 2.5)}`;
+// 🖼 image — picture frame + sun dot + mountain slash (Feather "image"; the
+// comfy-dashboard GalleryNavGlyph/DataUriPreview ImageGlyph geometry)
+export const ICON_IMAGE =
+    `${strokeRect(3, 3, 18, 18, 2)}` +
+    `${strokeCircle(8.5, 8.5, 1.5)}` +
+    `${strokePath('m21 15-5-5L5 21')}`;
+// ☰ workflows — three stacked rows (comfy-dashboard WorkflowsNavGlyph geometry)
+export const ICON_WORKFLOWS =
+    `${strokeRect(3, 4, 18, 4, 1)}` +
+    `${strokeRect(3, 10, 18, 4, 1)}` +
+    `${strokeRect(3, 16, 18, 4, 1)}`;
+// ⧉ paste — clipboard body + top clip (Lucide "clipboard"; comfy-dashboard
+// PasteGlyph geometry)
+export const ICON_PASTE =
+    `${strokePath('M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2')}` +
+    `${strokeRect(8, 2, 8, 4, 1)}`;
+// 🪄 wand — rounded shaft + shine slashes and sparkles (Lucide "wand-sparkles";
+// comfy-dashboard WandGlyph geometry, both paths merged per source)
+export const ICON_WAND =
+    `${strokePath(
+        'm21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z'
+    )}` +
+    `${strokePath('m14 7 3 3M5 6v4M7 8H3M19 14v4M21 16h-4M10 2v2M11 3H9')}`;
+// ○ circle — centered ring (ScriptingSpaceDraw CIRCLE_ICON path data
+// normalized to the family strokeCircle helper: r=9 at 12,12)
+export const ICON_CIRCLE = strokeCircle(12, 12, 9);
+// ▭ rectangle — crisp 16×14 box (ScriptingSpaceDraw RECT_ICON 'M4 5h16v14H4z'
+// normalized to strokeRect; rx=0 keeps the source's sharp corners)
+export const ICON_RECTANGLE = strokeRect(4, 5, 16, 14, 0);
+// ╱ line — diagonal stroke (ScriptingSpaceDraw LINE_ICON 'M4 20L20 4')
+export const ICON_LINE = strokePath('M4 20L20 4');
+// 🔒 lock — shackle arc over the body block (Lucide "lock")
+export const ICON_LOCK = `${strokeRect(3, 11, 18, 11, 2)}` + `${strokePath('M7 11V7a5 5 0 0 1 10 0v4')}`;
+// ⧗ hourglass — top/bottom caps + mirrored funnel halves (Lucide "hourglass")
+export const ICON_HOURGLASS =
+    `${strokePath('M5 22h14')}` +
+    `${strokePath('M5 2h14')}` +
+    `${strokePath('M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22')}` +
+    `${strokePath('M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2')}`;
+// 👁 eye — almond outline + pupil (Feather "eye")
+export const ICON_EYE =
+    `${strokePath('M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z')}` +
+    `${strokeCircle(12, 12, 3)}`;
+// ⚡ bolt — lightning polygon (Feather "zap" points as a closed path)
+export const ICON_BOLT = strokePath('M13 2 3 14h9l-1 8 10-12h-9l1-8z');
+// 🔨 hammer — mallet head bar over a vertical shaft (clean 24-grid geometry: rounded
+// head rect + handle path; the figure a tools catalogue toggle carries)
+export const ICON_HAMMER = `${strokeRect(4, 4, 16, 6, 2)}` + `${strokePath('M12 10v10')}`;
+// {} braces — the curly-brace pair that fences a code block (Lucide "braces")
+export const ICON_BRACES =
+    `${strokePath('M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1')}` +
+    `${strokePath('M16 3h1a2 2 0 0 1 2 2v5c0 1.1.9 2 2 2a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1')}`;

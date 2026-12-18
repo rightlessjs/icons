@@ -1,24 +1,32 @@
 /**
  * icons — one NAMED React component per built-in icon.
  *
- * TREE-SHAKING: each component closes over exactly ONE definition constant
- * (../svg/definitions.ts) — importing `CloseIcon` from the barrel pulls the
- * close geometry and this component, nothing else. No registry access at
+ * TREE-SHAKING: every component is built by the side-effect-free icon()
+ * factory (./svg-icon.tsx) with exactly ONE definition constant
+ * (../svg/definitions.ts) passed at its call site — importing `CloseIcon`
+ * from the barrel pulls the close geometry, the factory, and this component,
+ * nothing else. No module-wide definitions import, no registry access at
  * render time, so a single imported icon never drags in the other built-ins
  * (package.json "sideEffects": false completes the contract).
+ *
+ * TAGGING: icon() attaches static tags to each component — iconName (the
+ * registry name) + iconContent (its geometry constant) — pure data set once
+ * at module load. Quadrant composition reads a child's geometry from these
+ * tags, never from the registry (a tree-shaken app may never have registered
+ * the name) — see the QUADRANT COMPOSITION note in ./svg-icon.tsx. SvgIcon
+ * gets no tags; its name is a runtime prop.
  *
  * NAMING: components are PascalCase + "Icon" suffix (CloseIcon) and keyed in
  * svgIconComponents by the shared REGISTRY name ('close') — the same key
  * svgString/svgExport/svgIcons use, so one name resolves in both layers.
  *
  * COMPONENT SHAPE: plain function components (no hooks, no state) around
- * IconBase — see ../react/svg-icon.tsx for the shell contract (24×24 stroke
- * system, currentColor, decorative a11y defaults, data-icon hook, spread
- * props override last).
+ * IconBase (via icon()) — see ../react/svg-icon.tsx for the shell contract
+ * (24×24 stroke system, currentColor, decorative a11y defaults, data-icon
+ * hook, spread props override last, quadrant composition).
  */
-import React from 'react';
-import { IconBase } from './svg-icon';
-import type { IconProps } from './svg-icon';
+import { icon } from './svg-icon';
+import type { TaggedIconComponent } from './svg-icon';
 import {
     ICON_CHECK,
     ICON_CLOSE,
@@ -75,181 +83,187 @@ import {
     ICON_CHAT,
     ICON_BELL,
     ICON_COMMIT,
+    ICON_PAUSE,
+    ICON_HEART,
+    ICON_STAR,
+    ICON_BOOKMARK,
+    ICON_HOME,
+    ICON_PIN,
+    ICON_IMAGE,
+    ICON_WORKFLOWS,
+    ICON_PASTE,
+    ICON_WAND,
+    ICON_CIRCLE,
+    ICON_RECTANGLE,
+    ICON_LINE,
+    ICON_LOCK,
+    ICON_HOURGLASS,
+    ICON_EYE,
+    ICON_BOLT,
+    ICON_HAMMER,
+    ICON_BRACES,
 } from '../svg/definitions';
 
-export const CheckIcon = (props: IconProps) => (
-    <IconBase name="check" content={ICON_CHECK} {...props} />
-);
-export const CloseIcon = (props: IconProps) => (
-    <IconBase name="close" content={ICON_CLOSE} {...props} />
-);
-export const PlusIcon = (props: IconProps) => (
-    <IconBase name="plus" content={ICON_PLUS} {...props} />
-);
-export const MinusIcon = (props: IconProps) => (
-    <IconBase name="minus" content={ICON_MINUS} {...props} />
-);
-export const MenuIcon = (props: IconProps) => (
-    <IconBase name="menu" content={ICON_MENU} {...props} />
-);
-export const ChevronDownIcon = (props: IconProps) => (
-    <IconBase name="chevronDown" content={ICON_CHEVRON_DOWN} {...props} />
-);
-export const ChevronUpIcon = (props: IconProps) => (
-    <IconBase name="chevronUp" content={ICON_CHEVRON_UP} {...props} />
-);
-export const ChevronLeftIcon = (props: IconProps) => (
-    <IconBase name="chevronLeft" content={ICON_CHEVRON_LEFT} {...props} />
-);
-export const ChevronRightIcon = (props: IconProps) => (
-    <IconBase name="chevronRight" content={ICON_CHEVRON_RIGHT} {...props} />
-);
-export const UnfoldLessIcon = (props: IconProps) => (
-    <IconBase name="unfoldLess" content={ICON_UNFOLD_LESS} {...props} />
-);
-export const ArrowRightIcon = (props: IconProps) => (
-    <IconBase name="arrowRight" content={ICON_ARROW_RIGHT} {...props} />
-);
-export const ArrowBackIcon = (props: IconProps) => (
-    <IconBase name="arrowBack" content={ICON_ARROW_BACK} {...props} />
-);
-export const CopyIcon = (props: IconProps) => (
-    <IconBase name="copy" content={ICON_COPY} {...props} />
-);
-export const EditIcon = (props: IconProps) => (
-    <IconBase name="edit" content={ICON_EDIT} {...props} />
-);
-export const MicIcon = (props: IconProps) => (
-    <IconBase name="mic" content={ICON_MIC} {...props} />
-);
-export const SwitchIcon = (props: IconProps) => (
-    <IconBase name="switch" content={ICON_SWITCH} {...props} />
-);
-export const ForkIcon = (props: IconProps) => (
-    <IconBase name="fork" content={ICON_FORK} {...props} />
-);
-export const ForkLeftIcon = (props: IconProps) => (
-    <IconBase name="forkLeft" content={ICON_FORK_LEFT} {...props} />
-);
-export const ForkRightIcon = (props: IconProps) => (
-    <IconBase name="forkRight" content={ICON_FORK_RIGHT} {...props} />
-);
-export const RefreshIcon = (props: IconProps) => (
-    <IconBase name="refresh" content={ICON_REFRESH} {...props} />
-);
-export const PlayIcon = (props: IconProps) => (
-    <IconBase name="play" content={ICON_PLAY} {...props} />
-);
-export const StopIcon = (props: IconProps) => (
-    <IconBase name="stop" content={ICON_STOP} {...props} />
-);
-export const TrashIcon = (props: IconProps) => (
-    <IconBase name="trash" content={ICON_TRASH} {...props} />
-);
-export const DownloadIcon = (props: IconProps) => (
-    <IconBase name="download" content={ICON_DOWNLOAD} {...props} />
-);
-export const CloudUploadIcon = (props: IconProps) => (
-    <IconBase name="cloudUpload" content={ICON_CLOUD_UPLOAD} {...props} />
-);
-export const CloudOffIcon = (props: IconProps) => (
-    <IconBase name="cloudOff" content={ICON_CLOUD_OFF} {...props} />
-);
-export const SyncOffIcon = (props: IconProps) => (
-    <IconBase name="syncOff" content={ICON_SYNC_OFF} {...props} />
-);
-export const PhoneIcon = (props: IconProps) => (
-    <IconBase name="phone" content={ICON_PHONE} {...props} />
-);
-export const MailIcon = (props: IconProps) => (
-    <IconBase name="mail" content={ICON_MAIL} {...props} />
-);
-export const GlobeIcon = (props: IconProps) => (
-    <IconBase name="globe" content={ICON_GLOBE} {...props} />
-);
-export const MapPinIcon = (props: IconProps) => (
-    <IconBase name="mapPin" content={ICON_MAP_PIN} {...props} />
-);
-export const SunIcon = (props: IconProps) => (
-    <IconBase name="sun" content={ICON_SUN} {...props} />
-);
-export const MoonIcon = (props: IconProps) => (
-    <IconBase name="moon" content={ICON_MOON} {...props} />
-);
-export const ContrastIcon = (props: IconProps) => (
-    <IconBase name="contrast" content={ICON_CONTRAST} {...props} />
-);
-export const BookIcon = (props: IconProps) => (
-    <IconBase name="book" content={ICON_BOOK} {...props} />
-);
-export const MusicIcon = (props: IconProps) => (
-    <IconBase name="music" content={ICON_MUSIC} {...props} />
-);
-export const GamepadIcon = (props: IconProps) => (
-    <IconBase name="gamepad" content={ICON_GAMEPAD} {...props} />
-);
-export const FacebookIcon = (props: IconProps) => (
-    <IconBase name="facebook" content={ICON_FACEBOOK} {...props} />
-);
-export const TwitterIcon = (props: IconProps) => (
-    <IconBase name="twitter" content={ICON_TWITTER} {...props} />
-);
-export const GithubIcon = (props: IconProps) => (
-    <IconBase name="github" content={ICON_GITHUB} {...props} />
-);
-export const InstagramIcon = (props: IconProps) => (
-    <IconBase name="instagram" content={ICON_INSTAGRAM} {...props} />
-);
-export const WarningIcon = (props: IconProps) => (
-    <IconBase name="warning" content={ICON_WARNING} {...props} />
-);
-export const InfoIcon = (props: IconProps) => (
-    <IconBase name="info" content={ICON_INFO} {...props} />
-);
-export const DotIcon = (props: IconProps) => (
-    <IconBase name="dot" content={ICON_DOT} {...props} />
-);
-export const BanIcon = (props: IconProps) => (
-    <IconBase name="ban" content={ICON_BAN} {...props} />
-);
-export const UserIcon = (props: IconProps) => (
-    <IconBase name="user" content={ICON_USER} {...props} />
-);
-export const FolderIcon = (props: IconProps) => (
-    <IconBase name="folder" content={ICON_FOLDER} {...props} />
-);
-export const SearchIcon = (props: IconProps) => (
-    <IconBase name="search" content={ICON_SEARCH} {...props} />
-);
-export const TerminalIcon = (props: IconProps) => (
-    <IconBase name="terminal" content={ICON_TERMINAL} {...props} />
-);
-export const BugIcon = (props: IconProps) => (
-    <IconBase name="bug" content={ICON_BUG} {...props} />
-);
-export const SettingsIcon = (props: IconProps) => (
-    <IconBase name="settings" content={ICON_SETTINGS} {...props} />
-);
-export const NetworkIcon = (props: IconProps) => (
-    <IconBase name="network" content={ICON_NETWORK} {...props} />
-);
-export const ChatIcon = (props: IconProps) => (
-    <IconBase name="chat" content={ICON_CHAT} {...props} />
-);
-export const BellIcon = (props: IconProps) => (
-    <IconBase name="bell" content={ICON_BELL} {...props} />
-);
-export const CommitIcon = (props: IconProps) => (
-    <IconBase name="commit" content={ICON_COMMIT} {...props} />
-);
+export const CheckIcon = icon('check', ICON_CHECK);
+
+export const CloseIcon = icon('close', ICON_CLOSE);
+
+export const PlusIcon = icon('plus', ICON_PLUS);
+
+export const MinusIcon = icon('minus', ICON_MINUS);
+
+export const MenuIcon = icon('menu', ICON_MENU);
+
+export const ChevronDownIcon = icon('chevronDown', ICON_CHEVRON_DOWN);
+
+export const ChevronUpIcon = icon('chevronUp', ICON_CHEVRON_UP);
+
+export const ChevronLeftIcon = icon('chevronLeft', ICON_CHEVRON_LEFT);
+
+export const ChevronRightIcon = icon('chevronRight', ICON_CHEVRON_RIGHT);
+
+export const UnfoldLessIcon = icon('unfoldLess', ICON_UNFOLD_LESS);
+
+export const ArrowRightIcon = icon('arrowRight', ICON_ARROW_RIGHT);
+
+export const ArrowBackIcon = icon('arrowBack', ICON_ARROW_BACK);
+
+export const CopyIcon = icon('copy', ICON_COPY);
+
+export const EditIcon = icon('edit', ICON_EDIT);
+
+export const MicIcon = icon('mic', ICON_MIC);
+
+export const SwitchIcon = icon('switch', ICON_SWITCH);
+
+export const ForkIcon = icon('fork', ICON_FORK);
+
+export const ForkLeftIcon = icon('forkLeft', ICON_FORK_LEFT);
+
+export const ForkRightIcon = icon('forkRight', ICON_FORK_RIGHT);
+
+export const RefreshIcon = icon('refresh', ICON_REFRESH);
+
+export const PlayIcon = icon('play', ICON_PLAY);
+
+export const StopIcon = icon('stop', ICON_STOP);
+
+export const TrashIcon = icon('trash', ICON_TRASH);
+
+export const DownloadIcon = icon('download', ICON_DOWNLOAD);
+
+export const CloudUploadIcon = icon('cloudUpload', ICON_CLOUD_UPLOAD);
+
+export const CloudOffIcon = icon('cloudOff', ICON_CLOUD_OFF);
+
+export const SyncOffIcon = icon('syncOff', ICON_SYNC_OFF);
+
+export const PhoneIcon = icon('phone', ICON_PHONE);
+
+export const MailIcon = icon('mail', ICON_MAIL);
+
+export const GlobeIcon = icon('globe', ICON_GLOBE);
+
+export const MapPinIcon = icon('mapPin', ICON_MAP_PIN);
+
+export const SunIcon = icon('sun', ICON_SUN);
+
+export const MoonIcon = icon('moon', ICON_MOON);
+
+export const ContrastIcon = icon('contrast', ICON_CONTRAST);
+
+export const BookIcon = icon('book', ICON_BOOK);
+
+export const MusicIcon = icon('music', ICON_MUSIC);
+
+export const GamepadIcon = icon('gamepad', ICON_GAMEPAD);
+
+export const FacebookIcon = icon('facebook', ICON_FACEBOOK);
+
+export const TwitterIcon = icon('twitter', ICON_TWITTER);
+
+export const GithubIcon = icon('github', ICON_GITHUB);
+
+export const InstagramIcon = icon('instagram', ICON_INSTAGRAM);
+
+export const WarningIcon = icon('warning', ICON_WARNING);
+
+export const InfoIcon = icon('info', ICON_INFO);
+
+export const DotIcon = icon('dot', ICON_DOT);
+
+export const BanIcon = icon('ban', ICON_BAN);
+
+export const UserIcon = icon('user', ICON_USER);
+
+export const FolderIcon = icon('folder', ICON_FOLDER);
+
+export const SearchIcon = icon('search', ICON_SEARCH);
+
+export const TerminalIcon = icon('terminal', ICON_TERMINAL);
+
+export const BugIcon = icon('bug', ICON_BUG);
+
+export const SettingsIcon = icon('settings', ICON_SETTINGS);
+
+export const NetworkIcon = icon('network', ICON_NETWORK);
+
+export const ChatIcon = icon('chat', ICON_CHAT);
+
+export const BellIcon = icon('bell', ICON_BELL);
+
+export const CommitIcon = icon('commit', ICON_COMMIT);
+
+// Expansion batch — appended last to keep pre-existing map key order stable
+export const PauseIcon = icon('pause', ICON_PAUSE);
+
+export const HeartIcon = icon('heart', ICON_HEART);
+
+export const StarIcon = icon('star', ICON_STAR);
+
+export const BookmarkIcon = icon('bookmark', ICON_BOOKMARK);
+
+export const HomeIcon = icon('home', ICON_HOME);
+
+export const PinIcon = icon('pin', ICON_PIN);
+
+export const ImageIcon = icon('image', ICON_IMAGE);
+
+export const WorkflowsIcon = icon('workflows', ICON_WORKFLOWS);
+
+export const PasteIcon = icon('paste', ICON_PASTE);
+
+export const WandIcon = icon('wand', ICON_WAND);
+
+export const CircleIcon = icon('circle', ICON_CIRCLE);
+
+export const RectangleIcon = icon('rectangle', ICON_RECTANGLE);
+
+export const LineIcon = icon('line', ICON_LINE);
+
+export const LockIcon = icon('lock', ICON_LOCK);
+
+export const HourglassIcon = icon('hourglass', ICON_HOURGLASS);
+
+export const EyeIcon = icon('eye', ICON_EYE);
+
+export const BoltIcon = icon('bolt', ICON_BOLT);
+
+export const HammerIcon = icon('hammer', ICON_HAMMER);
+
+export const BracesIcon = icon('braces', ICON_BRACES);
+
 
 /**
  * Every built-in React component keyed by its shared registry name — the
  * dynamic-discovery counterpart of svgIcons (string factories). Importing
  * the map keeps ALL icon components in the bundle (same trade as svgIcons);
- * per-icon named imports above are the tree-shakable path.
+ * per-icon named imports above are the tree-shakable path. Value type is
+ * TaggedIconComponent: every entry carries its iconName/iconContent tags
+ * (pinned against this map's keys and the definition constants by
+ * quadrant.test.tsx).
  */
-export const svgIconComponents: { [name: string]: React.FC<IconProps> } = {
+export const svgIconComponents: { [name: string]: TaggedIconComponent } = {
     check: CheckIcon,
     close: CloseIcon,
     plus: PlusIcon,
@@ -305,4 +319,25 @@ export const svgIconComponents: { [name: string]: React.FC<IconProps> } = {
     chat: ChatIcon,
     bell: BellIcon,
     commit: CommitIcon,
+    // Expansion batch — appended last to keep pre-existing key order stable
+    pause: PauseIcon,
+    heart: HeartIcon,
+    star: StarIcon,
+    bookmark: BookmarkIcon,
+    home: HomeIcon,
+    pin: PinIcon,
+    image: ImageIcon,
+    workflows: WorkflowsIcon,
+    paste: PasteIcon,
+    wand: WandIcon,
+    circle: CircleIcon,
+    rectangle: RectangleIcon,
+    line: LineIcon,
+    lock: LockIcon,
+    hourglass: HourglassIcon,
+    eye: EyeIcon,
+    bolt: BoltIcon,
+    // T5e batch — appended last, same rule as the expansion batch above
+    hammer: HammerIcon,
+    braces: BracesIcon,
 };

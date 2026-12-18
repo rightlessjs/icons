@@ -1,0 +1,31 @@
+{
+    // Standalone program for the example app (`tsc --noEmit -p
+    // example/tsconfig.json`, the second half of `npm run typecheck`). No
+    // `extends`: the root program's exclude would drop example tests. The
+    // paths alias mirrors the Vite alias so tsc checks the same source.
+    "compilerOptions": {
+        "module": "ESNext",
+        "target": "ES2022",
+        "moduleResolution": "bundler",
+        "jsx": "react-jsx",
+        "lib": ["ES2022", "DOM", "DOM.Iterable"],
+        "types": ["node"],
+        "strict": true,
+        // Same transitive-core caveat as the library program: @presource/react
+        // pulls @presource/core source into this program, and TypeScript 6
+        // flags unused types there even though the workspace root does not
+        // enable the check. The example's own locals stay strict everywhere
+        // else (noUnusedParameters / noUnusedExpressions remain at defaults).
+        "noUnusedLocals": false,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "esModuleInterop": true,
+        "allowImportingTsExtensions": true,
+        "forceConsistentCasingInFileNames": true,
+        "paths": {
+            "@rightless/icons": ["../src/index.ts"]
+        }
+    },
+    "include": ["src/**/*", "*.ts"],
+    "exclude": ["node_modules", "dist", "../node_modules", "../dist"]
+}

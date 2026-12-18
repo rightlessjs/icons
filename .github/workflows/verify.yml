@@ -1,0 +1,40 @@
+# Runs the package's test suite on every push, and is called by release.yml
+# (workflow_call) as the required verification step before publishing.
+#
+# This package is a STANDALONE repo (git@github.com:rightlessjs/icons), so the
+# workflow installs from the public registry with Yarn 1 classic: npm 11.5.1's
+# arborist crashes while resolving this vitest-4 + testing-library peer graph.
+# See packages/rightless/dashboards/.github/workflows/deploy-pages.yml for the
+# full reproduction; the pinned global install is the same workaround used there.
+
+name: Verify
+
+on:
+  push:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      # No lockfile is committed, so Yarn resolves fresh on every run.
+      - name: Setup Yarn 1 (pinned)
+        run: npm install --global yarn@1.22.22
+
+      - name: Install dependencies
+        run: yarn install --non-interactive
+
+      # npm is only the script runner here; yarn created node_modules/.bin.
+      - name: Test
+        run: npm test
