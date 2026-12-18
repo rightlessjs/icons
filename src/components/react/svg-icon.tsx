@@ -30,6 +30,9 @@
  * ./icons.tsx and pull only the definition constants they render. The icon()
  * factory below closes over exactly the ONE constant its call site passes —
  * tagging adds no registry dependency and no module-wide definitions import.
+ * The only geometry import here is ICON_QUESTION, referenced directly by the
+ * SvgIcon unknown-name fallback (constant, not registry — the same
+ * tree-shaking rationale as svg-string.ts FALLBACK_ENTRY).
  *
  * QUADRANT COMPOSITION (spec: tasks/rightless-icons-quadrant-composition.md):
  *   Every built-in component accepts four optional quadrant props, in element
@@ -74,6 +77,7 @@
 import React from 'react';
 import { isFunction, isInvalid, isString } from '@presource/core';
 import { svgRegistry } from '../svg/svg-registry';
+import { ICON_QUESTION } from '../svg/definitions';
 
 /**
  * Props accepted by every icon component: `size` is the edge of the square
@@ -275,14 +279,22 @@ export const icon = (name: string, content: string): TaggedIconComponent =>
  *
  * Guard order matters: svgRegistry(non-string) would return the ENTIRE
  * registry map (see EDGE CASE in ../svg/svg-registry.ts), so the name is
- * string-checked before lookup; unknown names render nothing instead of an
- * empty <svg> shell (never throws).
+ * string-checked before lookup. Unknown STRING names render the QUESTION-MARK
+ * FALLBACK (ICON_QUESTION referenced directly — never the registry; the
+ * 'question' factory may not have survived tree-shaking) with data-icon
+ * flipped to 'question' so the fallback carries its own identity. Non-string
+ * names still render null (never throws).
  */
 export type SvgIconProps = IconProps & { name: string };
 
 export const SvgIcon = ({ name, ...svgProps }: SvgIconProps) => {
     if (!isString(name)) return null;
     const entry = svgRegistry(name);
-    if (isInvalid(entry)) return null;
+    // Unknown name → question-mark fallback on the shared 24×24 shell
+    if (isInvalid(entry)) {
+        return (
+            <IconBase name="question" content={ICON_QUESTION} viewBox={DEFAULT_VIEW_BOX} {...svgProps} />
+        );
+    }
     return <IconBase name={name} content={entry.content} viewBox={entry.viewBox} {...svgProps} />;
 };

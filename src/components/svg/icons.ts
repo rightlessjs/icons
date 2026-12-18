@@ -14,8 +14,9 @@
  * corresponding factory module bindings survive tree-shaking. Importing the
  * `svgIcons` bulk map below (or several factories) guarantees the whole
  * built-in set is registered; importing ONLY svgString and calling it with
- * a built-in name that nothing else referenced yields '' silently. That is
- * the deliberate trade for per-icon tree-shaking — cross-reference:
+ * a built-in name that nothing else referenced falls back to the question
+ * mark (svg-string.ts FALLBACK_ENTRY) instead of yielding ''. That is the
+ * deliberate trade for per-icon tree-shaking — cross-reference:
  * definitions.ts (geometry source), svg-create.ts (factory + registration).
  *
  * GEOMETRY lives in ./definitions.ts (ICON_* constants) — this module adds
@@ -98,6 +99,7 @@ import {
     ICON_BOLT,
     ICON_HAMMER,
     ICON_BRACES,
+    ICON_QUESTION,
 } from './definitions';
 
 // ── per-icon factories (the tree-shakable surface) ──────────────────────────
@@ -177,6 +179,9 @@ export const svgEye = /*#__PURE__*/ createSvg('eye', ICON_EYE);
 export const svgBolt = /*#__PURE__*/ createSvg('bolt', ICON_BOLT);
 export const svgHammer = /*#__PURE__*/ createSvg('hammer', ICON_HAMMER);
 export const svgBraces = /*#__PURE__*/ createSvg('braces', ICON_BRACES);
+// Question fallback — LAST in evaluation order so the pre-existing registry
+// key order (pinned by icons.test.ts) stays stable
+export const svgQuestion = /*#__PURE__*/ createSvg('question', ICON_QUESTION);
 
 // ── bulk map (opt-in whole-set access + registration guarantee) ─────────────
 
@@ -264,4 +269,6 @@ export const svgIcons: { [name: string]: SvgFactory } = {
     // same rule as the expansion batch above: key order stays stable for the pins)
     hammer: svgHammer,
     braces: svgBraces,
+    // Question fallback — appended last, same key-order rule as above
+    question: svgQuestion,
 };

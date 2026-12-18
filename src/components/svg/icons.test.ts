@@ -100,7 +100,10 @@ const family: ReadonlyArray<readonly [string, string]> = [
     ['eye', `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" ${S}/><circle cx="12" cy="12" r="3" ${S}/>`],
     ['bolt', `<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" ${S}/>`],
     ['hammer', `<rect x="4" y="4" width="16" height="6" rx="2" ${S}/><path d="M12 10v10" ${S}/>`],
-    ['braces', `<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" ${S}/><path d="M16 3h1a2 2 0 0 1 2 2v5c0 1.1.9 2 2 2a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" ${S}/>`]
+    ['braces', `<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" ${S}/><path d="M16 3h1a2 2 0 0 1 2 2v5c0 1.1.9 2 2 2a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" ${S}/>`],
+    // Question fallback glyph — appended LAST (table order mirrors registry
+    // key order; the Lucide "circle-help" curve + dot without the circle)
+    ['question', `<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" ${S}/><path d="M12 17h.01" ${S}/>`]
 ];
 
 describe('Testing Built-in Icons', () => {

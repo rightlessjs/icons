@@ -395,3 +395,16 @@ export const ICON_HAMMER = `${strokeRect(4, 4, 16, 6, 2)}` + `${strokePath('M12 
 export const ICON_BRACES =
     `${strokePath('M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1')}` +
     `${strokePath('M16 3h1a2 2 0 0 1 2 2v5c0 1.1.9 2 2 2a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1')}`;
+
+// ── fallback glyph (appended LAST — keeps the pre-existing registry key
+// order stable; the family table in icons.test.ts pins key order exactly) ────
+
+// ? question — the UNKNOWN-NAME fallback glyph: the help-curve + dot of
+// Lucide "circle-help" with the enclosing circle removed, so it reads as a
+// bare 24-grid question mark in the stroke family. Consumed DIRECTLY (as a
+// module-level constant, never via the registry — registry membership is
+// tree-shake-dependent, see icons.ts TREE-SHAKING contract) by svg-string.ts
+// (FALLBACK_ENTRY), svg-icon.tsx (SvgIcon miss branch) and getIcon.
+export const ICON_QUESTION =
+    `${strokePath('M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3')}` +
+    `${strokePath('M12 17h.01')}`;

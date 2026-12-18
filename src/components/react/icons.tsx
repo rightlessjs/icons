@@ -27,6 +27,7 @@
  */
 import { icon } from './svg-icon';
 import type { TaggedIconComponent } from './svg-icon';
+import { objectHasKey } from '@presource/core';
 import {
     ICON_CHECK,
     ICON_CLOSE,
@@ -102,6 +103,7 @@ import {
     ICON_BOLT,
     ICON_HAMMER,
     ICON_BRACES,
+    ICON_QUESTION,
 } from '../svg/definitions';
 
 export const CheckIcon = icon('check', ICON_CHECK);
@@ -253,6 +255,10 @@ export const HammerIcon = icon('hammer', ICON_HAMMER);
 
 export const BracesIcon = icon('braces', ICON_BRACES);
 
+// Question fallback component — LAST so the pre-existing svgIconComponents
+// key order (consistency pin vs svgIcons in icons.test.tsx) stays stable
+export const QuestionIcon = icon('question', ICON_QUESTION);
+
 
 /**
  * Every built-in React component keyed by its shared registry name — the
@@ -340,4 +346,21 @@ export const svgIconComponents: { [name: string]: TaggedIconComponent } = {
     // T5e batch — appended last, same rule as the expansion batch above
     hammer: HammerIcon,
     braces: BracesIcon,
+    // Question fallback — appended last, same key-order rule as above
+    question: QuestionIcon,
 };
+
+/**
+ * getIcon — NAME-BASED component lookup with the question-mark fallback:
+ *   hit  → the EXACT component from svgIconComponents (reference-identical,
+ *          e.g. getIcon('close') === CloseIcon)
+ *   miss → QuestionIcon — unknown names AND prototype-chain names ('toString',
+ *          'constructor'): objectHasKey is an OWN-property check, so inherited
+ *          Object.prototype keys fall through to the fallback instead of
+ *          resolving to non-component values.
+ * The React counterpart of the svg-string.ts / svg-icon.tsx fallbacks.
+ * Importing this helper drags in the whole component map (same trade as
+ * importing svgIconComponents).
+ */
+export const getIcon = (name: string): TaggedIconComponent =>
+    objectHasKey(svgIconComponents, name) ? svgIconComponents[name] : QuestionIcon;

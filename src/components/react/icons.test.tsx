@@ -20,7 +20,7 @@ import { render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it, test } from 'vitest';
 // React layer under test — via its own barrel so the test pins the exports
-import { IconBase, SvgIcon, svgIconComponents } from './index';
+import { IconBase, SvgIcon, svgIconComponents, getIcon, QuestionIcon, CheckIcon } from './index';
 import type { IconProps } from './index';
 // String layer maps + definition constants for the cross-layer pins
 import { svgIcons } from '../svg/icons';
@@ -157,9 +157,15 @@ describe('SvgIcon (registry-driven rendering)', () => {
         expect(svg.innerHTML).toBe(serialized(defs.ICON_CLOSE));
     });
 
-    test('renders nothing for unknown names (never an empty svg shell)', () => {
+    test('unknown names render the question-mark fallback with data-icon="question"', () => {
+        // FALLBACK contract (svg-icon.tsx): registry miss → ICON_QUESTION on
+        // the shared shell, and data-icon flips to the fallback's OWN name so
+        // the rendered svg carries its identity (never an empty <svg> shell)
         const { container } = render(<SvgIcon name="svgicon-never-registered" />);
-        expect(container.querySelector('svg')).toBeNull();
+        const svg = container.querySelector('svg') as SVGSVGElement;
+        expect(svg.getAttribute('data-icon')).toBe('question');
+        expect(svg.getAttribute('viewBox')).toBe('0 0 24 24');
+        expect(svg.innerHTML).toBe(serialized(defs.ICON_QUESTION));
     });
 
     test('guards non-string names before registry access', () => {
@@ -173,5 +179,29 @@ describe('SvgIcon (registry-driven rendering)', () => {
         expect(typeof IconBase).toBe('function');
         expect(svgRegistry('close')).toBeDefined();
         expect(defs.ICON_USER).toContain('<circle');
+    });
+});
+
+describe('getIcon (name-based lookup with question fallback)', () => {
+    test('hit: reference-identical to the svgIconComponents entry', () => {
+        // Strongest identity proof — getIcon returns the SAME binding the map
+        // holds, not a wrapper or a re-created component
+        expect(getIcon('close')).toBe(svgIconComponents.close);
+        expect(getIcon('braces')).toBe(svgIconComponents.braces);
+        expect(getIcon('question')).toBe(svgIconComponents.question);
+        expect(getIcon('check')).toBe(CheckIcon);
+    });
+
+    test('miss: unknown names resolve to QuestionIcon', () => {
+        expect(getIcon('svgicon-never-registered')).toBe(QuestionIcon);
+        expect(getIcon('svgicon-never-registered')).toBe(svgIconComponents.question);
+    });
+
+    test('prototype-chain names miss (own-property check)', () => {
+        // objectHasKey is an OWN-property check — inherited Object.prototype
+        // keys must NOT resolve through the map (they are not components)
+        expect(getIcon('toString')).toBe(QuestionIcon);
+        expect(getIcon('constructor')).toBe(QuestionIcon);
+        expect(getIcon('hasOwnProperty')).toBe(QuestionIcon);
     });
 });

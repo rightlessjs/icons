@@ -69,12 +69,27 @@ describe('Testing svgString', () => {
         );
     });
 
-    test('unknown names render an empty string (never throw)', () => {
-        expect(svgString('string-missing')).toBe('');
+    test('unknown names fall back to the question-mark glyph (never throw)', () => {
+        // FALLBACK contract (svg-string.ts FALLBACK_ENTRY): registry miss →
+        // ICON_QUESTION geometry (Lucide help-curve + dot) on the shared
+        // wrapper. This file never imports icons.ts, so the fallback CANNOT
+        // come from the registry — it is the definitions.ts constant directly.
+        const S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+        expect(svgString('string-missing')).toBe(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" ${S}/><path d="M12 17h.01" ${S}/></svg>`
+        );
+    });
+
+    test('the fallback still applies options (size/fill flow through)', () => {
+        const S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+        expect(svgString('string-missing', { size: 24, fill: '#ff0000' })).toBe(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24px" height="24px" fill="#ff0000"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" ${S}/><path d="M12 17h.01" ${S}/></svg>`
+        );
     });
 
     test('non-string names render an empty string', () => {
-        // Guard: svgRegistry(non-string) would return the whole registry map
+        // TYPE guard, not a name lookup: svgRegistry(non-string) would return
+        // the whole registry map — non-strings bail before the fallback
         expect(svgString(undefined as any)).toBe('');
         expect(svgString(null as any)).toBe('');
     });

@@ -22,6 +22,8 @@
  */
 import { isInvalid, isNumber, isObject, isString, objectEach, objectEnsures, toString } from '@presource/core';
 import { svgRegistry, DEFAULT_VIEW_BOX } from './svg-registry';
+import type { SvgStructure } from './svg-registry';
+import { ICON_QUESTION } from './definitions';
 
 /** Options accepted by svgString / svgDataUri / createSvg factories / svgExport. */
 export type SvgOptions = {
@@ -42,6 +44,15 @@ const EMPTY_STRING = '';
 // Fallbacks applied when the corresponding option is missing/invalid
 const DEFAULT_SIZE = '1em';
 const DEFAULT_FILL = 'currentColor';
+
+// UNKNOWN-NAME FALLBACK — every string name the registry does not know
+// renders the question-mark glyph instead of ''. The geometry is referenced
+// DIRECTLY from definitions.ts (a pure constant): registry membership depends
+// on which modules survive tree-shaking (see ../svg/icons.ts REGISTRY
+// COUPLING), so the fallback must NOT rely on the 'question' factory having
+// run. The registry itself stays pure — svgRegistry(unknown) still returns
+// undefined (pinned by svg-registry.test.ts); the fallback lives HERE.
+const FALLBACK_ENTRY: SvgStructure = { content: ICON_QUESTION, viewBox: DEFAULT_VIEW_BOX };
 
 /**
  * Escapes an attribute VALUE for safe embedding in a double-quoted attribute.
@@ -69,8 +80,11 @@ const resolveSize = (size?: string | number): string => {
 /**
  * Renders the registered icon `name` as a full standalone SVG string.
  *
- * - Unknown or non-string names return EMPTY_STRING (never throws) so bulk
- *   exports and template interpolation stay safe.
+ * - Unknown STRING names render the question-mark fallback (ICON_QUESTION on
+ *   the shared 24×24 shell — see FALLBACK_ENTRY) so any name-based lookup
+ *   always yields usable markup (never throws).
+ * - Non-string names return EMPTY_STRING: that is a TYPE guard, not a name
+ *   lookup (svgRegistry(non-string) would return the whole registry map).
  * - Custom rendering (stroke color, aria labels, …) goes through
  *   `options.attributes`, which always win because they are emitted last.
  */
@@ -79,8 +93,9 @@ export const svgString = (name: string, options?: SvgOptions): string => {
     // entire registry map (see EDGE CASE in svg-registry.ts)
     if (!isString(name)) return EMPTY_STRING;
 
-    const entry = svgRegistry(name);
-    if (isInvalid(entry)) return EMPTY_STRING;
+    // Registry miss → question-mark fallback entry (same shell, same options)
+    const registered = svgRegistry(name);
+    const entry: SvgStructure = isInvalid(registered) ? FALLBACK_ENTRY : registered;
 
     // options may be undefined — objectEnsures coerces it to a plain object
     const { size, fill, className, attributes } = objectEnsures(options);
